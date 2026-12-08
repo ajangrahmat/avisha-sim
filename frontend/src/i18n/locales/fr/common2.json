@@ -58,7 +58,7 @@
       "dismissError": "Fermer l’erreur"
     },
     "fileExplorer": {
-      "workspace": "ESPACE DE TRAVAIL",
+      "workspace": "Espace de travail",
       "newWorkspace": "Nouvel espace de travail (efface cartes, composants, fils et fichiers)",
       "confirmNew": {
         "title": "Démarrer un nouvel espace de travail ?",

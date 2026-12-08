@@ -58,7 +58,7 @@
       "dismissError": "Cerrar error"
     },
     "fileExplorer": {
-      "workspace": "ESPACIO DE TRABAJO",
+      "workspace": "Espacio de trabajo",
       "newWorkspace": "Nuevo espacio de trabajo (elige una plantilla inicial)",
       "confirmNew": {
         "title": "¿Iniciar un nuevo espacio de trabajo?",

@@ -58,7 +58,7 @@
       "dismissError": "Dismiss error"
     },
     "fileExplorer": {
-      "workspace": "WORKSPACE",
+      "workspace": "Workspace",
       "newWorkspace": "New workspace (choose a starter template)",
       "confirmNew": {
         "title": "Start a new workspace?",

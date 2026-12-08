@@ -58,7 +58,7 @@
       "dismissError": "Fehler schließen"
     },
     "fileExplorer": {
-      "workspace": "ARBEITSBEREICH",
+      "workspace": "Arbeitsbereich",
       "newWorkspace": "Neuer Arbeitsbereich (löscht Boards, Komponenten, Leitungen und Dateien)",
       "confirmNew": {
         "title": "Neuen Arbeitsbereich starten?",

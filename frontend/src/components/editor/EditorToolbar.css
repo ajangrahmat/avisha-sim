@@ -163,9 +163,11 @@
   border: none;
   border-radius: 5px;
   cursor: pointer;
-  background: var(--color-action-primary);
-  color: var(--color-fg-on-action);
-  font-size: 11px;
+  /* Neutral on purpose: the toolbar already has one accent (the active view
+     and the Add button). A third solid-blue control made all three compete. */
+  background: var(--color-wash-hover);
+  color: var(--color-fg-default);
+  font-size: 12px;
   font-weight: 500;
   font-family: inherit;
   white-space: nowrap;
@@ -176,8 +178,8 @@
   align-self: center;
 }
 .tb-btn-libraries:hover {
-  background: var(--color-action-primary-hover);
-  color: var(--color-fg-on-action);
+  background: var(--color-bg-surface-3);
+  color: var(--color-fg-default);
 }
 .tb-libraries-label {
   line-height: 1;

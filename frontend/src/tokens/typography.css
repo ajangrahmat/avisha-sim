@@ -27,9 +27,9 @@
 }
 
 :root {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text',
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter',
                'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', Consolas,
+  --font-mono: 'SF Mono', ui-monospace, 'JetBrains Mono', 'Cascadia Code', Consolas,
                'Liberation Mono', monospace;
 
   /* Type ramp (size / line-height pairs in the same token) */

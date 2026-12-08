@@ -75,20 +75,20 @@
    *
    * Dark values are byte-identical to the literals they replaced, so the
    * dark theme is unchanged. */
-  --wb-0:  #111111;  /* deepest ground — console/terminal bed */
-  --wb-1:  #1a1a1a;  /* canvas ground */
-  --wb-2:  #1e1e1e;  /* editor / dialog surface */
-  --wb-3:  #252526;  /* panel: headers, toolbars, sidebars */
-  --wb-4:  #2a2a2a;  /* panel alt: rows, inputs, hover beds */
-  --wb-5:  #2d2d2d;  /* elevated: dropdowns, popovers */
-  --wb-6:  #333333;  /* border, and the hover fill over --wb-4 */
-  --wb-7:  #3d3d3d;  /* strong border, pressed fill */
-  --wb-8:  #555555;  /* disabled fill, divider on elevated surfaces */
-  --wb-9:  #6e6e6e;  /* faint text — placeholders, timestamps */
-  --wb-10: #888888;  /* subtle text — secondary labels */
-  --wb-11: #9d9d9d;  /* muted text — icons, inactive tabs */
-  --wb-12: #cccccc;  /* body text */
-  --wb-13: #f0f0f0;  /* strong text — titles, active tab */
+  --wb-0:  #141416;  /* deepest ground — console/terminal bed */
+  --wb-1:  #1b1b1d;  /* canvas ground */
+  --wb-2:  #1e1e20;  /* editor / dialog surface */
+  --wb-3:  #262628;  /* panel: headers, toolbars, sidebars */
+  --wb-4:  #2c2c2e;  /* panel alt: rows, inputs, hover beds */
+  --wb-5:  #333336;  /* elevated: dropdowns, popovers */
+  --wb-6:  #3a3a3c;  /* border, and the hover fill over --wb-4 */
+  --wb-7:  #48484a;  /* strong border, pressed fill */
+  --wb-8:  #636366;  /* disabled fill, divider on elevated surfaces */
+  --wb-9:  #7c7c80;  /* faint text — placeholders, timestamps */
+  --wb-10: #8e8e93;  /* subtle text — secondary labels */
+  --wb-11: #aeaeb2;  /* muted text — icons, inactive tabs */
+  --wb-12: #d1d1d6;  /* body text */
+  --wb-13: #f5f5f7;  /* strong text — titles, active tab */
 
   /* Semantic — backgrounds (dark theme baseline) */
   /* Canvas uses gray-950 (#0a0a0c), NOT gray-1000 (#000000). Pure-black
@@ -97,26 +97,26 @@
    * ends before the `min-height: 100vh` wrapper does (long docs page,
    * sparse user profile, etc.). gray-1000 stays available in the palette
    * for intentional black uses (overlays, code-block accents). */
-  --color-bg-canvas:    var(--gray-950);
-  --color-bg-surface-1: var(--gray-900);
-  --color-bg-surface-2: var(--gray-850);
+  --color-bg-canvas:    var(--gray-900);
+  --color-bg-surface-1: var(--gray-850);
+  --color-bg-surface-2: #242426;
   --color-bg-surface-3: var(--gray-800);
-  --color-bg-input:     var(--gray-850);
-  --color-bg-overlay:   rgba(0, 0, 0, 0.6);
+  --color-bg-input:     rgba(255, 255, 255, 0.06);
+  --color-bg-overlay:   rgba(0, 0, 0, 0.45);
   /* Frosted chrome: the app header and the mobile nav sheet sit ON TOP of
    * scrolling content with a backdrop-filter behind them, so they need a
    * translucent version of the canvas rather than the modal scrim. */
-  --color-bg-header:    rgba(10, 10, 12, 0.88);
+  --color-bg-header:    rgba(28, 28, 30, 0.72);
 
   /* Semantic — foreground */
   --color-fg-default: var(--gray-100);
-  --color-fg-muted:   var(--gray-500);
-  --color-fg-subtle:  var(--gray-600);
+  --color-fg-muted:   var(--gray-400);
+  --color-fg-subtle:  var(--gray-500);
   --color-fg-on-action: var(--gray-0);
 
   /* Semantic — borders */
-  --color-border-default: rgba(255, 255, 255, 0.09);
-  --color-border-strong:  rgba(255, 255, 255, 0.16);
+  --color-border-default: rgba(255, 255, 255, 0.08);
+  --color-border-strong:  rgba(255, 255, 255, 0.14);
   --color-border-subtle:  rgba(255, 255, 255, 0.04);
 
   /* Semantic — hover/selection washes.
@@ -160,7 +160,7 @@
   --color-accent-border:           rgba(0, 113, 227, 0.38);
 
   /* Focus ring — used by *:focus-visible across all interactives */
-  --color-focus-ring: 0 0 0 2px var(--color-action-primary);
+  --color-focus-ring: 0 0 0 3px color-mix(in srgb, var(--color-action-primary) 45%, transparent);
 
   /* Tier badges (pro overlay reads these) */
   --color-tier-free:  var(--gray-500);
@@ -253,42 +253,42 @@
    * the light themes people compare us against read: white is the content,
    * grey is the chrome around it. An all-white build looks unfinished and
    * loses every edge between panes. */
-  --wb-0:  #fbfbfc;
-  --wb-1:  #e9ebee;
+  --wb-0:  #fbfbfd;
+  --wb-1:  #f2f2f4;
   --wb-2:  #ffffff;
-  --wb-3:  #eceef1;
-  --wb-4:  #e0e3e8;
+  --wb-3:  #f5f5f7;
+  --wb-4:  #ebebef;
   --wb-5:  #ffffff;
-  --wb-6:  #d5d9df;
-  --wb-7:  #c4c9d1;
-  --wb-8:  #aab0ba;
-  --wb-9:  #8c949e;
-  --wb-10: #6e7781;
-  --wb-11: #57606a;
-  --wb-12: #24292f;
-  --wb-13: #0d1117;
+  --wb-6:  #e0e0e5;
+  --wb-7:  #d1d1d6;
+  --wb-8:  #aeaeb2;
+  --wb-9:  #8e8e93;
+  --wb-10: #6e6e73;
+  --wb-11: #58585d;
+  --wb-12: #2c2c2e;
+  --wb-13: #1d1d1f;
 
   /* Backgrounds. Surface-1 is the card white; the canvas behind it is the
    * light-gray ground, mirroring how dark puts the darkest value furthest
    * back. */
-  --color-bg-canvas:    #eef0f3;
+  --color-bg-canvas:    #f5f5f7;
   --color-bg-surface-1: var(--gray-0);
-  --color-bg-surface-2: #f6f7f9;
-  --color-bg-surface-3: var(--gray-200);
-  --color-bg-input:     var(--gray-0);
-  --color-bg-overlay:   rgba(20, 20, 22, 0.40);
-  --color-bg-header:    rgba(252, 252, 253, 0.88);
+  --color-bg-surface-2: #fafafc;
+  --color-bg-surface-3: #ececf0;
+  --color-bg-input:     rgba(60, 60, 67, 0.06);
+  --color-bg-overlay:   rgba(0, 0, 0, 0.25);
+  --color-bg-header:    rgba(245, 245, 247, 0.72);
 
   /* Foreground */
-  --color-fg-default: var(--gray-850);
+  --color-fg-default: #1d1d1f;
   --color-fg-muted:   var(--gray-600);
   --color-fg-subtle:  var(--gray-500);
   --color-fg-on-action: var(--gray-0);
 
   /* Borders — black at low alpha, the mirror of dark's white-at-low-alpha. */
-  --color-border-default: rgba(0, 0, 0, 0.12);
-  --color-border-strong:  rgba(0, 0, 0, 0.22);
-  --color-border-subtle:  rgba(0, 0, 0, 0.06);
+  --color-border-default: rgba(60, 60, 67, 0.13);
+  --color-border-strong:  rgba(60, 60, 67, 0.24);
+  --color-border-subtle:  rgba(60, 60, 67, 0.07);
 
   --color-wash-hover:    rgba(0, 0, 0, 0.05);
   --color-wash-active:   rgba(0, 0, 0, 0.09);
@@ -328,7 +328,7 @@
 
   /* Canvas */
   --color-canvas-bg:        var(--wb-1);
-  --color-canvas-grid:      rgba(23, 32, 48, 0.07);
+  --color-canvas-grid:      rgba(60, 60, 67, 0.07);
   --color-canvas-panel:     var(--wb-2);
   --color-canvas-panel-fg:  var(--wb-12);
   --color-canvas-shadow:    rgba(15, 15, 20, 0.16);

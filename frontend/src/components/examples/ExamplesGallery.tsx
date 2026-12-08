@@ -287,8 +287,8 @@ export const ExamplesGallery: React.FC<ExamplesGalleryProps> = ({ onLoadExample 
 
   const getDifficultyColor = (difficulty: ExampleProject['difficulty']): string =>
     ({
-      beginner: '#4ade80',
-      intermediate: '#fbbf24',
+      beginner: 'var(--color-feedback-success)',
+      intermediate: 'var(--color-feedback-warning)',
       advanced: 'var(--color-feedback-error)',
     })[difficulty];
 
@@ -537,7 +537,7 @@ export const ExamplesGallery: React.FC<ExamplesGalleryProps> = ({ onLoadExample 
                 <div className="example-meta">
                   <span
                     className="example-difficulty"
-                    style={{ backgroundColor: getDifficultyColor(example.difficulty) }}
+                    style={{ ['--tone' as string]: getDifficultyColor(example.difficulty) }}
                   >
                     {example.difficulty}
                   </span>
@@ -547,15 +547,6 @@ export const ExamplesGallery: React.FC<ExamplesGalleryProps> = ({ onLoadExample 
                   {boardBadge && (
                     <span
                       className="example-board-badge"
-                      style={{
-                        backgroundColor: boardBadge.bg + '33',
-                        color: boardBadge.bg,
-                        border: `1px solid ${boardBadge.bg}66`,
-                        padding: '2px 6px',
-                        borderRadius: '4px',
-                        fontSize: '0.7rem',
-                        fontWeight: 600,
-                      }}
                     >
                       {boardBadge.label}
                     </span>

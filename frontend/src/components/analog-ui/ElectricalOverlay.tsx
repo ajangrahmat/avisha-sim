@@ -141,18 +141,28 @@ export function ElectricalOverlay({
       ac: cssVar('--color-probe-ac'),
       error: cssVar('--color-probe-error'),
       errorDim: cssVar('--color-probe-error-dim'),
+      border: cssVar('--color-border-default'),
+      fg: cssVar('--color-fg-default'),
+      muted: cssVar('--color-fg-muted'),
     }),
     [theme],
   );
-  const badgeColor = analysisMode === 'tran' ? probe.ac : probe.dcDim;
 
   const summaryLines: string[] = [];
   if (error) summaryLines.push(`Warning: ${error}`);
-  else if (!converged) summaryLines.push('Warning: did not converge');
+  else if (!converged) summaryLines.push('Did not converge');
   else {
     const n = Object.keys(nodeVoltages).length;
-    summaryLines.push(`${n} nets | ${solveMs.toFixed(0)} ms`);
+    summaryLines.push(`${n} nets, ${solveMs.toFixed(0)} ms`);
   }
+
+  const summaryText = summaryLines.join(' ');
+  // Sized to the text (about 6px a glyph at 11px) so a short result is not
+  // stranded in a wide box and a long error is not clipped.
+  const summaryWidth = Math.min(
+    420,
+    Math.ceil(12 + modeBadge.length * 7.5 + 6 + summaryText.length * 6 + 12),
+  );
 
   return (
     <svg
@@ -166,48 +176,38 @@ export function ElectricalOverlay({
         zIndex: 20,
       }}
     >
-      {/* Summary pill with AC/DC badge */}
+      {/* Solver status: one quiet pill. Colour is reserved for the failure
+          state, so a healthy run reads as plain text and a warning stands out. */}
       <g transform="translate(12, 12)">
         <rect
           x={0}
           y={0}
-          rx={4}
-          ry={4}
-          width={250}
+          rx={12}
+          ry={12}
+          width={summaryWidth}
           height={24}
           fill={probe.labelBg}
-          stroke={error ? probe.errorDim : badgeColor}
-        />
-        <rect
-          x={4}
-          y={4}
-          rx={2}
-          ry={2}
-          width={22}
-          height={16}
-          fill={badgeColor}
-          opacity={0.2}
-          stroke={badgeColor}
+          stroke={error || !converged ? probe.errorDim : probe.border}
+          strokeWidth={0.5}
         />
         <text
-          x={15}
+          x={12}
           y={16}
-          fontSize={10}
-          fill={badgeColor}
-          fontFamily="monospace"
-          textAnchor="middle"
-          fontWeight="bold"
+          fontSize={11}
+          fontWeight={600}
+          fill={error || !converged ? probe.error : probe.fg}
+          style={{ fontFamily: 'var(--font-sans)' }}
         >
           {modeBadge}
         </text>
         <text
-          x={32}
-          y={17}
+          x={12 + modeBadge.length * 7.5 + 6}
+          y={16}
           fontSize={11}
-          fill={error ? probe.error : probe.dcDim}
-          fontFamily="monospace"
+          fill={error || !converged ? probe.error : probe.muted}
+          style={{ fontFamily: 'var(--font-sans)' }}
         >
-          SPICE {summaryLines.join(' ')}
+          {summaryText}
         </text>
       </g>
 
