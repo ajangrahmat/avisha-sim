@@ -100,6 +100,7 @@ import {
 import { isEsp32Family } from '../../types/boardOptions';
 import { BoardOptionsModal } from './BoardOptionsModal';
 import { useOscilloscopeStore } from '../../store/useOscilloscopeStore';
+import { useWorldStore } from '../../store/useWorldStore';
 import { resolveProbe } from '../../simulation/probeResolve';
 import { showMessageDialog } from '../../store/useMessageDialogStore';
 import {
@@ -410,6 +411,8 @@ export const SimulatorCanvas = ({ headerSlot }: SimulatorCanvasProps = {}) => {
   // Oscilloscope
   const oscilloscopeOpen = useOscilloscopeStore((s) => s.open);
   const toggleOscilloscope = useOscilloscopeStore((s) => s.toggleOscilloscope);
+  const worldOpen = useWorldStore((s) => s.open);
+  const toggleWorld = useWorldStore((s) => s.toggle);
 
   // ESP32 crash notification
   const esp32CrashBoardId = useSimulatorStore((s) => s.esp32CrashBoardId);
@@ -3454,6 +3457,29 @@ export const SimulatorCanvas = ({ headerSlot }: SimulatorCanvasProps = {}) => {
                     </svg>
                   </span>
                 )}
+
+                {/* 3D world toggle */}
+                <button
+                  onClick={toggleWorld}
+                  className={`canvas-serial-btn${worldOpen ? ' canvas-serial-btn-active' : ''}`}
+                  title={t('editor.canvas.toggleWorld', 'Show the circuit in 3D (needs world.html)')}
+                >
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M21 16V8l-9-5-9 5v8l9 5 9-5z" />
+                    <polyline points="3.3 7 12 12 20.7 7" />
+                    <line x1="12" y1="22" x2="12" y2="12" />
+                  </svg>
+                  {t('editor.canvas.world', '3D')}
+                </button>
 
                 {/* Oscilloscope toggle */}
                 <button
