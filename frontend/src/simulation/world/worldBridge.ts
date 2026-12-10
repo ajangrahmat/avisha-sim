@@ -94,6 +94,8 @@ export interface WorldBridgeOptions {
   isRunning: () => boolean;
   getTheme: () => 'dark' | 'light';
   onTelemetry?: (data: unknown) => void;
+  /** The page asked for `velxio.ready()` (it started), or reported an error. */
+  onStatus?: (status: 'started' | 'error', detail?: string) => void;
   baseUrl?: string;
   fetchImpl?: typeof fetch;
 }
@@ -166,6 +168,12 @@ export class WorldBridge {
       }
       case 'undisplay':
         this.displays.delete(String(m.id));
+        break;
+      case 'hello':
+        this.opts.onStatus?.('started');
+        break;
+      case 'error':
+        this.opts.onStatus?.('error', String(m.message ?? ''));
         break;
       case 'telemetry':
         this.opts.onTelemetry?.(m.data);

@@ -35,3 +35,18 @@
   line-height: 1.5;
   color: var(--color-fg-muted);
 }
+
+.world-notice {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: min(420px, calc(100% - 24px));
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-md, 10px);
+  background: var(--color-bg-elevated, rgba(30, 30, 32, 0.92));
+  color: var(--color-fg-default);
+  font-size: 12px;
+  line-height: 1.45;
+  box-shadow: 0 0 0 0.5px var(--color-border-default, rgba(128, 128, 128, 0.3));
+}

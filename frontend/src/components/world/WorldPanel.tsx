@@ -7,6 +7,8 @@ import { WORLD_PREAMBLE } from '../../simulation/world/worldPreamble';
 import './WorldPanel.css';
 
 const WORLD_FILE = 'world.html';
+/** How long a page gets to call velxio.ready() before the panel says it did not start. */
+const START_TIMEOUT_MS = 12000;
 
 /** Put the bridge in front of the page's own scripts. */
 export function withBridge(html: string): string {
@@ -39,6 +41,7 @@ export const WorldPanel: React.FC = () => {
   const running = useSimulatorStore((s) => s.running);
   const resetNonce = useSimulatorStore((s) => s.sensorResetNonce);
 
+  const [status, setStatus] = useState<'loading' | 'started' | 'stalled' | 'error'>('loading');
   const frameRef = useRef<HTMLIFrameElement>(null);
   const bridgeRef = useRef<WorldBridge | null>(null);
   const partsRef = useRef(describeParts(components));
@@ -56,7 +59,14 @@ export const WorldPanel: React.FC = () => {
   useEffect(() => {
     const frame = frameRef.current;
     if (!frame || srcDoc === null) return;
+    setStatus('loading');
+    const stall = window.setTimeout(
+      () => setStatus((s) => (s === 'loading' ? 'stalled' : s)),
+      START_TIMEOUT_MS,
+    );
     const bridge = new WorldBridge({
+      // A page that has started may log harmless errors later; only an early one counts.
+      onStatus: (st) => setStatus((s) => (st === 'started' ? 'started' : s === 'started' ? s : 'error')),
       frame,
       getParts: () => partsRef.current,
       isRunning: () => runningRef.current,
@@ -74,6 +84,7 @@ export const WorldPanel: React.FC = () => {
       frame.removeEventListener('load', onLoad);
       document.removeEventListener('visibilitychange', onVis);
       mo.disconnect();
+      window.clearTimeout(stall);
       bridge.dispose();
       bridgeRef.current = null;
     };
@@ -120,6 +131,16 @@ export const WorldPanel: React.FC = () => {
         sandbox="allow-scripts"
         srcDoc={srcDoc}
       />
+      {(status === 'stalled' || status === 'error') && (
+        <p className="world-notice" role="status">
+          {status === 'error'
+            ? t('editor.world.failed', 'The 3D page reported an error. Check the browser console (F12).')
+            : t(
+                'editor.world.stalled',
+                'The 3D page did not start. It loads three.js from the internet, so check your connection.',
+              )}
+        </p>
+      )}
     </div>
   );
 };

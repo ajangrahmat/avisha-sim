@@ -35,7 +35,7 @@ export const WORLD_PREAMBLE = String.raw`
   var velxio = {
     theme: 'dark',
     parts: [],
-    ready: function () { return readyPromise; },
+    ready: function () { post({ type: 'hello' }); return readyPromise; },
     model: function (name) {
       return new Promise(function (resolve, reject) {
         var id = nextId++;
@@ -66,6 +66,13 @@ export const WORLD_PREAMBLE = String.raw`
     onFrame: function (cb) { frameCbs.push(cb); },
     telemetry: function (obj) { post({ type: 'telemetry', data: obj }); }
   };
+  window.addEventListener('error', function (e) {
+    post({ type: 'error', message: String(e.message || 'error').slice(0, 300) });
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason;
+    post({ type: 'error', message: String((r && r.message) || r || 'error').slice(0, 300) });
+  });
   Object.defineProperty(window, 'velxio', { value: velxio, writable: false, configurable: false });
 
   window.addEventListener('message', function (ev) {

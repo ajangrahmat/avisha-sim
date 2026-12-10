@@ -202,7 +202,9 @@
         "copy": "Copier la carte (Ctrl+C)",
         "paste": "Coller (Ctrl+V)"
       },
-      "circuitCanvas": "Zone du circuit"
+      "circuitCanvas": "Zone du circuit",
+      "world": "3D",
+      "toggleWorld": "Afficher le circuit en 3D (nécessite world.html)"
     },
     "componentPicker": {
       "title": "Ajouter un composant",
@@ -562,6 +564,13 @@
           "noFiles": "pas d'espace pour les fichiers"
         }
       }
+    },
+    "world": {
+      "title": "Monde 3D",
+      "emptyTitle": "Aucun monde 3D dans ce projet",
+      "emptyBody": "Ajoutez un fichier nommé world.html au projet. Il peut afficher le circuit en 3D et lire l'OLED, les servos et les capteurs.",
+      "stalled": "La page 3D n'a pas démarré. Elle charge three.js depuis Internet : vérifiez votre connexion.",
+      "failed": "La page 3D a signalé une erreur. Consultez la console du navigateur (F12)."
     }
   },
   "about": {

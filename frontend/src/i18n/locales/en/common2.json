@@ -205,7 +205,9 @@
         "copy": "Copy board (Ctrl+C)",
         "paste": "Paste (Ctrl+V)"
       },
-      "circuitCanvas": "Circuit canvas"
+      "circuitCanvas": "Circuit canvas",
+      "world": "3D",
+      "toggleWorld": "Show the circuit in 3D (needs world.html)"
     },
     "componentPicker": {
       "title": "Add Component",
@@ -597,6 +599,13 @@
           "noFiles": "no space for files"
         }
       }
+    },
+    "world": {
+      "title": "3D world",
+      "emptyTitle": "No 3D world in this project",
+      "emptyBody": "Add a file named world.html to the project. It can show the circuit in 3D and read the OLED, servos and sensors.",
+      "stalled": "The 3D page did not start. It loads three.js from the internet, so check your connection.",
+      "failed": "The 3D page reported an error. Check the browser console (F12)."
     }
   },
   "about": {

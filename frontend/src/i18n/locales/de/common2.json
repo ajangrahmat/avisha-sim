@@ -202,7 +202,9 @@
         "copy": "Board kopieren (Strg+C)",
         "paste": "Einfügen (Strg+V)"
       },
-      "circuitCanvas": "Schaltungsfläche"
+      "circuitCanvas": "Schaltungsfläche",
+      "world": "3D",
+      "toggleWorld": "Schaltung in 3D anzeigen (benötigt world.html)"
     },
     "componentPicker": {
       "title": "Komponente hinzufügen",
@@ -562,6 +564,13 @@
           "noFiles": "kein Platz für Dateien"
         }
       }
+    },
+    "world": {
+      "title": "3D-Welt",
+      "emptyTitle": "Keine 3D-Welt in diesem Projekt",
+      "emptyBody": "Füge dem Projekt eine Datei namens world.html hinzu. Sie kann die Schaltung in 3D zeigen und OLED, Servos und Sensoren auslesen.",
+      "stalled": "Die 3D-Seite wurde nicht gestartet. Sie lädt three.js aus dem Internet – prüfe deine Verbindung.",
+      "failed": "Die 3D-Seite meldet einen Fehler. Sieh in die Browser-Konsole (F12)."
     }
   },
   "about": {

@@ -202,7 +202,9 @@
         "copy": "复制开发板 (Ctrl+C)",
         "paste": "粘贴 (Ctrl+V)"
       },
-      "circuitCanvas": "电路画布"
+      "circuitCanvas": "电路画布",
+      "world": "3D",
+      "toggleWorld": "以 3D 显示电路（需要 world.html）"
     },
     "componentPicker": {
       "title": "添加元件",
@@ -562,6 +564,13 @@
           "noFiles": "无文件空间"
         }
       }
+    },
+    "world": {
+      "title": "3D 世界",
+      "emptyTitle": "此项目没有 3D 世界",
+      "emptyBody": "在项目中添加名为 world.html 的文件，即可以 3D 显示电路，并读取 OLED、舵机和传感器。",
+      "stalled": "3D 页面未能启动。它需要从互联网加载 three.js，请检查网络连接。",
+      "failed": "3D 页面报告了错误。请查看浏览器控制台（F12）。"
     }
   },
   "about": {

@@ -202,7 +202,9 @@
         "copy": "ボードをコピー (Ctrl+C)",
         "paste": "貼り付け (Ctrl+V)"
       },
-      "circuitCanvas": "回路キャンバス"
+      "circuitCanvas": "回路キャンバス",
+      "world": "3D",
+      "toggleWorld": "回路を3Dで表示（world.html が必要）"
     },
     "componentPicker": {
       "title": "コンポーネントを追加",
@@ -562,6 +564,13 @@
           "noFiles": "ファイル用の領域なし"
         }
       }
+    },
+    "world": {
+      "title": "3Dワールド",
+      "emptyTitle": "このプロジェクトに3Dワールドはありません",
+      "emptyBody": "プロジェクトに world.html というファイルを追加してください。回路を3Dで表示し、OLED・サーボ・センサーの値を読み取れます。",
+      "stalled": "3Dページが起動しませんでした。three.js をインターネットから読み込むため、接続を確認してください。",
+      "failed": "3Dページでエラーが発生しました。ブラウザのコンソール（F12）を確認してください。"
     }
   },
   "about": {
