@@ -1,0 +1,32 @@
+# Production override: AViSha Sim behind Caddy, which gets and renews the
+# HTTPS certificate by itself.
+#
+#   cp deploy/.env.example .env      # then fill it in
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# See docs/DEPLOY.md.
+services:
+  velxio:
+    container_name: avisha-sim
+    # Only Caddy is reachable from outside; the app itself is not published.
+    ports: !reset []
+
+  caddy:
+    image: caddy:2
+    container_name: avisha-sim-caddy
+    restart: unless-stopped
+    depends_on:
+      - velxio
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - SIM_DOMAIN=${SIM_DOMAIN:?set SIM_DOMAIN in .env}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  caddy-data:
+  caddy-config:

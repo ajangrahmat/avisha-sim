@@ -1,0 +1,6 @@
+# The domain comes from SIM_DOMAIN (docker-compose.prod.yml).
+# Caddy handles WebSocket upgrades (the ESP32 serial/bridge) on its own.
+{$SIM_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy avisha-sim:80
+}
