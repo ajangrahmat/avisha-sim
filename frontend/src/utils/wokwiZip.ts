@@ -700,7 +700,9 @@ export async function importFromWokwiZip(file: File): Promise<ImportResult> {
     // also land in the editor AND get fed to arduino-cli.
     if (/\.chip\.(c|json)$/.test(basename)) continue;
     const ext = '.' + basename.split('.').pop()!.toLowerCase();
-    if (CODE_EXTS.has(ext)) {
+    // world.html is the project's 3D world (the 3D panel runs it), not code,
+    // but it travels with the sketch like any other file of the project.
+    if (CODE_EXTS.has(ext) || basename === 'world.html') {
       const content = await entry.async('string');
       files.push({ name: basename, content });
     }
