@@ -194,7 +194,8 @@ export class WorldBridge {
   }
 
   private tick() {
-    if (this.disposed) return;
+    // Nobody sees a hidden tab: skip the work (and the pixel copies).
+    if (this.disposed || document.hidden) return;
     const now = performance.now();
     const parts: Record<string, { angle?: number }> = {};
     for (const p of this.opts.getParts()) {

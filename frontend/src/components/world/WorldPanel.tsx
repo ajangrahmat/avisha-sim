@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useEditorStore } from '../../store/useEditorStore';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
@@ -26,7 +26,15 @@ function currentTheme(): 'dark' | 'light' {
  */
 export const WorldPanel: React.FC = () => {
   const { t } = useTranslation();
-  const html = useEditorStore((s) => s.files.find((f) => f.name === WORLD_FILE)?.content ?? null);
+  const liveHtml = useEditorStore((s) => s.files.find((f) => f.name === WORLD_FILE)?.content ?? null);
+  // Editing world.html reloads the page; wait for a pause in typing so it
+  // does not restart on every keystroke.
+  const [html, setHtml] = useState(liveHtml);
+  useEffect(() => {
+    if (liveHtml === html) return;
+    const id = window.setTimeout(() => setHtml(liveHtml), liveHtml === null || html === null ? 0 : 700);
+    return () => window.clearTimeout(id);
+  }, [liveHtml, html]);
   const components = useSimulatorStore((s) => s.components);
   const running = useSimulatorStore((s) => s.running);
   const resetNonce = useSimulatorStore((s) => s.sensorResetNonce);
