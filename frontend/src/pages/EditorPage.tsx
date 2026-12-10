@@ -115,6 +115,7 @@ export const EditorPage: React.FC = () => {
   // handle between them grew or shrank both at once.
   const [serialPanelHeight, setSerialPanelHeight] = useState(BOTTOM_PANEL_DEFAULT);
   const [scopePanelHeight, setScopePanelHeight] = useState(BOTTOM_PANEL_DEFAULT);
+  const [worldPanelHeight, setWorldPanelHeight] = useState(420);
   const [showStarBanner, setShowStarBanner] = useState(false);
   const [starRound, setStarRound] = useState<1 | 2>(1);
 
@@ -451,6 +452,11 @@ export const EditorPage: React.FC = () => {
   }, []);
 
   const clampPanel = (h: number) => Math.max(BOTTOM_PANEL_MIN, Math.min(BOTTOM_PANEL_MAX, h));
+
+  const handleWorldResizeMouseDown = (e: React.MouseEvent) => {
+    const start = worldPanelHeight;
+    startRowResize(e, (up) => setWorldPanelHeight(clampPanel(start + up)));
+  };
 
   // The handle above the serial monitor trades height with the canvas.
   const handleSerialResizeMouseDown = (e: React.MouseEvent) => {
@@ -863,9 +869,17 @@ export const EditorPage: React.FC = () => {
             </>
           )}
           {worldOpen && (
-            <div style={{ height: 360, flexShrink: 0 }} data-testid="world-slot">
-              <WorldPanel />
-            </div>
+            <>
+              <div
+                onMouseDown={handleWorldResizeMouseDown}
+                style={resizeHandleStyle}
+                title={t('editor.shell.dragResize')}
+                data-testid="world-resize-handle"
+              />
+              <div style={{ height: worldPanelHeight, flexShrink: 0 }} data-testid="world-slot">
+                <WorldPanel />
+              </div>
+            </>
           )}
           {oscilloscopeOpen && (
             <>
