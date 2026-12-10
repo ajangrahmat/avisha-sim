@@ -18,6 +18,8 @@ import { CompileProgressCard } from '../components/editor/CompileProgressCard';
 import { SimulatorCanvas } from '../components/simulator/SimulatorCanvas';
 import { SerialMonitor } from '../components/simulator/SerialMonitor';
 import { Oscilloscope } from '../components/simulator/Oscilloscope';
+import { WorldPanel } from '../components/world/WorldPanel';
+import { useWorldStore } from '../store/useWorldStore';
 import { tradeHeight } from '../utils/panelSplit';
 import { AppHeader } from '../components/layout/AppHeader';
 import { triggerSaveAction } from '../lib/proSaveAction';
@@ -100,6 +102,7 @@ export const EditorPage: React.FC = () => {
   const serialMonitorOpen = useSimulatorStore((s) => s.serialMonitorOpen);
   const activeBoardId = useSimulatorStore((s) => s.activeBoardId);
   const oscilloscopeOpen = useOscilloscopeStore((s) => s.open);
+  const worldOpen = useWorldStore((s) => s.open);
   const [consoleOpen, setConsoleOpen] = useState(false);
   // compileLogs live in a Zustand store so the velxio-pro agent overlay
   // (mounted in a separate React tree via slotMounter) can subscribe and
@@ -858,6 +861,11 @@ export const EditorPage: React.FC = () => {
                 <SerialMonitor />
               </div>
             </>
+          )}
+          {worldOpen && (
+            <div style={{ height: 360, flexShrink: 0 }} data-testid="world-slot">
+              <WorldPanel />
+            </div>
           )}
           {oscilloscopeOpen && (
             <>
