@@ -19,6 +19,7 @@
  * or hovers a component/board that wire lands on — so pointing at a part
  * reveals every voltage around it at once. The summary pill always shows.
  */
+import { useUiStore } from '../../store/useUiStore';
 import { useMemo } from 'react';
 import { useElectricalStore } from '../../store/useElectricalStore';
 import { useSimulatorStore } from '../../store/useSimulatorStore';
@@ -148,12 +149,15 @@ export function ElectricalOverlay({
     [theme],
   );
 
+  const simpleUi = useUiStore((s) => s.simple);
   const summaryLines: string[] = [];
   if (error) summaryLines.push(`Warning: ${error}`);
   else if (!converged) summaryLines.push('Did not converge');
   else {
+    // Simple toolbar: a healthy solve is silent. "10 nets, 0 ms" tells a
+    // beginner nothing; only a problem earns the pill.
     const n = Object.keys(nodeVoltages).length;
-    summaryLines.push(`${n} nets, ${solveMs.toFixed(0)} ms`);
+    if (!simpleUi && n > 0) summaryLines.push(`${n} nets, ${solveMs.toFixed(0)} ms`);
   }
 
   const summaryText = summaryLines.join(' ');
@@ -178,6 +182,7 @@ export function ElectricalOverlay({
     >
       {/* Solver status: one quiet pill. Colour is reserved for the failure
           state, so a healthy run reads as plain text and a warning stands out. */}
+      {summaryText && (
       <g transform="translate(12, 12)">
         <rect
           x={0}
@@ -210,6 +215,7 @@ export function ElectricalOverlay({
           {summaryText}
         </text>
       </g>
+      )}
 
       {/* Per-wire voltage labels — only for what the cursor is on */}
       {visibleLabels.map((l) => (

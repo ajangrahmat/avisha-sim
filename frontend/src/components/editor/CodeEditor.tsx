@@ -240,7 +240,7 @@ export const CodeEditor = () => {
           if (activeFileId) setFileContent(activeFileId, value || '');
         }}
         options={{
-          minimap: { enabled: true },
+          minimap: { enabled: false },
           fontSize,
           automaticLayout: true,
           scrollBeyondLastLine: false,
