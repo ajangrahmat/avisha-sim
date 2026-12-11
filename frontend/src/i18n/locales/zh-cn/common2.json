@@ -17,7 +17,8 @@
         "verifying": "正在检查电路…",
         "emptyCircuit": "添加开发板或元件后即可运行",
         "digitalRunning": "数字仿真正运行",
-        "resumeDigital": "继续数字仿真"
+        "resumeDigital": "继续数字仿真",
+        "label": "运行"
       },
       "stop": "停止",
       "reset": "重置",
@@ -455,7 +456,10 @@
       "copy": "复制",
       "paste": "粘贴",
       "find": "查找",
-      "replace": "替换"
+      "replace": "替换",
+      "toggleWorld": "3D 世界",
+      "simpleToolbar": "简洁工具栏",
+      "libraries": "库…"
     },
     "inspector": {
       "propertiesTab": "属性",

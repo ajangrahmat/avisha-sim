@@ -198,6 +198,14 @@ body {
   }
 }
 
+/* Simple toolbar has room to spare: keep the words next to the Code / Both /
+   Circuit icons a while longer. Icons alone are guesswork for a beginner. */
+@container unified-toolbar (min-width: 800px) and (max-width: 1140px) {
+  .unified-toolbar--simple .view-mode-toggle .vm-label {
+    display: inline;
+  }
+}
+
 /* Narrow bar (small window with the AI chat docked): drop the explorer /
    Code / Both / Circuit toggle altogether. Every one of its switches is a
    checkmarked row in the header's View menu, so nothing is lost — and the

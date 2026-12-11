@@ -20,6 +20,7 @@ import { SerialMonitor } from '../components/simulator/SerialMonitor';
 import { Oscilloscope } from '../components/simulator/Oscilloscope';
 import { WorldPanel } from '../components/world/WorldPanel';
 import { useWorldStore } from '../store/useWorldStore';
+import { useUiStore } from '../store/useUiStore';
 import { tradeHeight } from '../utils/panelSplit';
 import { AppHeader } from '../components/layout/AppHeader';
 import { triggerSaveAction } from '../lib/proSaveAction';
@@ -103,6 +104,12 @@ export const EditorPage: React.FC = () => {
   const activeBoardId = useSimulatorStore((s) => s.activeBoardId);
   const oscilloscopeOpen = useOscilloscopeStore((s) => s.open);
   const worldOpen = useWorldStore((s) => s.open);
+  const simpleToolbar = useUiStore((s) => s.simple);
+  // Simple toolbar: the selected pane is a quiet neutral segment, so the one
+  // coloured control in the bar is Run.
+  const segOn = simpleToolbar
+    ? { bg: 'var(--color-action-secondary)', fg: 'var(--color-fg-default)' }
+    : { bg: 'var(--color-action-primary)', fg: 'white' };
   const [consoleOpen, setConsoleOpen] = useState(false);
   // compileLogs live in a Zustand store so the velxio-pro agent overlay
   // (mounted in a separate React tree via slotMounter) can subscribe and
@@ -531,7 +538,7 @@ export const EditorPage: React.FC = () => {
   ) : undefined;
 
   const unifiedToolbar = !isMobile ? (
-        <div className="unified-toolbar">
+        <div className={`unified-toolbar${simpleToolbar ? ' unified-toolbar--simple' : ''}`}>
           {/* View-mode toggle: explorer | Code / Both / Circuit — one
               segmented group so the four pane switches read as one control.
               Hidden on mobile — there's already a code/circuit toggle in
@@ -559,8 +566,8 @@ export const EditorPage: React.FC = () => {
               aria-pressed={explorerOpen}
               title={explorerOpen ? t('editor.menu.hideExplorer', 'Hide file explorer') : t('editor.menu.showExplorer', 'Show file explorer')}
               style={{
-                background: explorerOpen ? 'var(--color-action-primary)' : 'transparent',
-                color: explorerOpen ? 'white' : 'var(--wb-11)',
+                background: explorerOpen ? segOn.bg : 'transparent',
+                color: explorerOpen ? segOn.fg : 'var(--wb-11)',
                 border: 'none',
                 height: 28,
                 padding: '0 10px',
@@ -595,8 +602,8 @@ export const EditorPage: React.FC = () => {
                 onClick={() => setViewMode(m.key)}
                 aria-pressed={viewMode === m.key}
                 style={{
-                  background: viewMode === m.key ? 'var(--color-action-primary)' : 'transparent',
-                  color: viewMode === m.key ? 'white' : 'var(--wb-11)',
+                  background: viewMode === m.key ? segOn.bg : 'transparent',
+                  color: viewMode === m.key ? segOn.fg : 'var(--wb-11)',
                   border: 'none',
                   height: 28,
                   padding: '0 10px',

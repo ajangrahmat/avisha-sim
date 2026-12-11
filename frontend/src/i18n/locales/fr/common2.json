@@ -17,7 +17,8 @@
         "verifying": "Vérification du circuit…",
         "emptyCircuit": "Ajoutez une carte ou un composant pour lancer la simulation",
         "digitalRunning": "Simulation numérique en cours",
-        "resumeDigital": "Reprendre la simulation numérique"
+        "resumeDigital": "Reprendre la simulation numérique",
+        "label": "Exécuter"
       },
       "stop": "Arrêter",
       "reset": "Réinitialiser",
@@ -455,7 +456,10 @@
       "copy": "Copier",
       "paste": "Coller",
       "find": "Rechercher",
-      "replace": "Remplacer"
+      "replace": "Remplacer",
+      "toggleWorld": "Monde 3D",
+      "simpleToolbar": "Barre simplifiée",
+      "libraries": "Bibliothèques…"
     },
     "inspector": {
       "propertiesTab": "Propriétés",

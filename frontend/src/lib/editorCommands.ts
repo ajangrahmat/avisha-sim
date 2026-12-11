@@ -17,6 +17,7 @@
  */
 
 export type EditorCommandId =
+  | 'tools.libraries'
   | 'project.new'
   | 'project.save'
   | 'project.open'

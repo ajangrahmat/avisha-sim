@@ -18,6 +18,8 @@
  * again closes, hovering a sibling while open switches menus, Escape and
  * outside clicks close.
  */
+import { useUiStore } from '../../store/useUiStore';
+import { useWorldStore } from '../../store/useWorldStore';
 import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -85,6 +87,10 @@ export const EditorMenuBar: React.FC = () => {
   const serialOpen = useSimulatorStore((s) => s.serialMonitorOpen);
   const toggleSerialMonitor = useSimulatorStore((s) => s.toggleSerialMonitor);
   const scopeOpen = useOscilloscopeStore((s) => s.open);
+  const worldOpen = useWorldStore((s) => s.open);
+  const toggleWorld = useWorldStore((s) => s.toggle);
+  const simpleToolbar = useUiStore((s) => s.simple);
+  const setSimpleToolbar = useUiStore((s) => s.setSimple);
   const toggleOscilloscope = useOscilloscopeStore((s) => s.toggleOscilloscope);
   // Layout rows: the same switches as the toolbar's explorer / Code / Both /
   // Circuit toggle, which hides on a narrow bar (App.css) — the menu is then
@@ -339,6 +345,43 @@ export const EditorMenuBar: React.FC = () => {
               >
                 <span>{t('editor.menu.toggleScope', 'Oscilloscope / Logic Analyzer')}</span>
                 <span className="emb-shortcut">{scopeOpen ? '✓' : ''}</span>
+              </button>
+              <button
+                role="menuitemcheckbox"
+                aria-checked={worldOpen}
+                className="emb-item"
+                onClick={() => {
+                  setOpen(null);
+                  toggleWorld();
+                }}
+              >
+                <span>{t('editor.menu.toggleWorld', '3D world')}</span>
+                <span className="emb-shortcut">{worldOpen ? '✓' : ''}</span>
+              </button>
+              {hasEditorCommand('tools.libraries') && (
+                <button
+                  role="menuitem"
+                  className="emb-item"
+                  onClick={() => {
+                    setOpen(null);
+                    runEditorCommand('tools.libraries');
+                  }}
+                >
+                  <span>{t('editor.menu.libraries', 'Libraries…')}</span>
+                </button>
+              )}
+              <div className="emb-separator" />
+              <button
+                role="menuitemcheckbox"
+                aria-checked={simpleToolbar}
+                className="emb-item"
+                onClick={() => {
+                  setOpen(null);
+                  setSimpleToolbar(!simpleToolbar);
+                }}
+              >
+                <span>{t('editor.menu.simpleToolbar', 'Simple toolbar')}</span>
+                <span className="emb-shortcut">{simpleToolbar ? '✓' : ''}</span>
               </button>
               <div className="emb-separator" />
               {/* Layout: explorer pane + Code / Both / Circuit. Mirrors the

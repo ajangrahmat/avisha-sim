@@ -17,7 +17,8 @@
         "verifying": "Checking circuit...",
         "emptyCircuit": "Add a board or component to run",
         "digitalRunning": "Digital simulation running",
-        "resumeDigital": "Resume digital simulation"
+        "resumeDigital": "Resume digital simulation",
+        "label": "Run"
       },
       "stop": "Stop",
       "reset": "Reset",
@@ -490,7 +491,10 @@
       "copy": "Copy",
       "paste": "Paste",
       "find": "Find",
-      "replace": "Replace"
+      "replace": "Replace",
+      "toggleWorld": "3D world",
+      "simpleToolbar": "Simple toolbar",
+      "libraries": "Libraries…"
     },
     "inspector": {
       "propertiesTab": "Properties",

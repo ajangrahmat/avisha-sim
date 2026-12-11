@@ -17,7 +17,8 @@
         "verifying": "Проверка схемы…",
         "emptyCircuit": "Добавьте плату или компонент для запуска",
         "digitalRunning": "Цифровая симуляция запущена",
-        "resumeDigital": "Продолжить цифровую симуляцию"
+        "resumeDigital": "Продолжить цифровую симуляцию",
+        "label": "Запуск"
       },
       "stop": "Стоп",
       "reset": "Сброс",
@@ -455,7 +456,10 @@
       "copy": "Копировать",
       "paste": "Вставить",
       "find": "Найти",
-      "replace": "Заменить"
+      "replace": "Заменить",
+      "toggleWorld": "3D-мир",
+      "simpleToolbar": "Простая панель",
+      "libraries": "Библиотеки…"
     },
     "inspector": {
       "propertiesTab": "Свойства",

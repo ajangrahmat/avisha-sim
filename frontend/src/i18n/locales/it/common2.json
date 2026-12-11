@@ -17,7 +17,8 @@
         "verifying": "Verifica del circuito…",
         "emptyCircuit": "Aggiungi una scheda o un componente per eseguire",
         "digitalRunning": "Simulazione digitale in corso",
-        "resumeDigital": "Riprendi simulazione digitale"
+        "resumeDigital": "Riprendi simulazione digitale",
+        "label": "Esegui"
       },
       "stop": "Ferma",
       "reset": "Ripristina",
@@ -455,7 +456,10 @@
       "copy": "Copia",
       "paste": "Incolla",
       "find": "Trova",
-      "replace": "Sostituisci"
+      "replace": "Sostituisci",
+      "toggleWorld": "Mondo 3D",
+      "simpleToolbar": "Barra semplice",
+      "libraries": "Librerie…"
     },
     "inspector": {
       "propertiesTab": "Proprietà",

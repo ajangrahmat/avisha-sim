@@ -101,6 +101,7 @@ import { isEsp32Family } from '../../types/boardOptions';
 import { BoardOptionsModal } from './BoardOptionsModal';
 import { useOscilloscopeStore } from '../../store/useOscilloscopeStore';
 import { useWorldStore } from '../../store/useWorldStore';
+import { useUiStore } from '../../store/useUiStore';
 import { resolveProbe } from '../../simulation/probeResolve';
 import { showMessageDialog } from '../../store/useMessageDialogStore';
 import {
@@ -412,6 +413,7 @@ export const SimulatorCanvas = ({ headerSlot }: SimulatorCanvasProps = {}) => {
   const oscilloscopeOpen = useOscilloscopeStore((s) => s.open);
   const toggleOscilloscope = useOscilloscopeStore((s) => s.toggleOscilloscope);
   const worldOpen = useWorldStore((s) => s.open);
+  const simpleUi = useUiStore((s) => s.simple);
   const toggleWorld = useWorldStore((s) => s.toggle);
 
   // ESP32 crash notification
@@ -3458,6 +3460,8 @@ export const SimulatorCanvas = ({ headerSlot }: SimulatorCanvasProps = {}) => {
                   </span>
                 )}
 
+                {!simpleUi && (
+                  <>
                 {/* 3D world toggle */}
                 <button
                   onClick={toggleWorld}
@@ -3501,6 +3505,8 @@ export const SimulatorCanvas = ({ headerSlot }: SimulatorCanvasProps = {}) => {
                   </svg>
                   {t('editor.canvas.scope')}
                 </button>
+                  </>
+                )}
               </div>
 
               <div className="canvas-header-right">
@@ -3508,6 +3514,8 @@ export const SimulatorCanvas = ({ headerSlot }: SimulatorCanvasProps = {}) => {
                     bottom-right corner — the header gets too tight when the
                     AI chat panel is docked. */}
 
+                {!simpleUi && (
+                  <>
                 {/* Component count */}
                 <span
                   className="component-count"
@@ -3528,6 +3536,9 @@ export const SimulatorCanvas = ({ headerSlot }: SimulatorCanvasProps = {}) => {
                   </svg>
                   {components.length}
                 </span>
+
+                  </>
+                )}
 
                 {/* Add Component */}
                 <button

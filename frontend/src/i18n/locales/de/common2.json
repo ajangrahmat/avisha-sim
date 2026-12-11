@@ -17,7 +17,8 @@
         "verifying": "Schaltung wird geprüft…",
         "emptyCircuit": "Füge zum Starten ein Board oder Bauteil hinzu",
         "digitalRunning": "Digitalsimulation läuft",
-        "resumeDigital": "Digitalsimulation fortsetzen"
+        "resumeDigital": "Digitalsimulation fortsetzen",
+        "label": "Starten"
       },
       "stop": "Stopp",
       "reset": "Zurücksetzen",
@@ -455,7 +456,10 @@
       "copy": "Kopieren",
       "paste": "Einfügen",
       "find": "Suchen",
-      "replace": "Ersetzen"
+      "replace": "Ersetzen",
+      "toggleWorld": "3D-Welt",
+      "simpleToolbar": "Einfache Symbolleiste",
+      "libraries": "Bibliotheken…"
     },
     "inspector": {
       "propertiesTab": "Eigenschaften",

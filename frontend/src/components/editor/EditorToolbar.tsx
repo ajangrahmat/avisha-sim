@@ -53,6 +53,7 @@ import {
 } from '../../utils/analytics';
 import './EditorToolbar.css';
 import { ThemeToggle } from '../layout/ThemeToggle';
+import { useUiStore } from '../../store/useUiStore';
 import { getResolvedTheme } from '../../lib/theme';
 import { isSeatWire } from '../../utils/breadboardNets';
 
@@ -271,6 +272,7 @@ export const EditorToolbar = ({
   const runInFlightRef = useRef(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [libManagerOpen, setLibManagerOpen] = useState(false);
+  const simple = useUiStore((s) => s.simple);
   const [pendingLibraries, setPendingLibraries] = useState<string[]>([]);
   const [installModalOpen, setInstallModalOpen] = useState(false);
   const importInputRef = useRef<HTMLInputElement>(null);
@@ -1771,6 +1773,7 @@ export const EditorToolbar = ({
   menuCommandsRef.current = makeMenuCommands();
   useEffect(() => {
     const offs = [
+      registerEditorCommand('tools.libraries', () => setLibManagerOpen(true)),
       registerEditorCommand('project.import', () => menuCommandsRef.current.import()),
       registerEditorCommand('project.export', () => menuCommandsRef.current.export()),
       registerEditorCommand('project.exportVlx', () => menuCommandsRef.current.exportVlx()),
@@ -1840,6 +1843,8 @@ export const EditorToolbar = ({
           )}
 
           <div className="toolbar-group">
+            {!simple && (
+              <>
             {/* Compile */}
             <button
               onClick={handleCompile}
@@ -1886,6 +1891,8 @@ export const EditorToolbar = ({
             </button>
 
             <div className="tb-divider" />
+              </>
+            )}
 
             {/* Run — in a multi-board project this runs ALL boards (the wired
                 boards are one system; running a subset is almost never
@@ -1937,6 +1944,7 @@ export const EditorToolbar = ({
                     <polygon points="5,3 19,12 5,21" />
                   </svg>
                 )}
+              {simple && <span className="tb-run-label">{t('editor.toolbar.run.label', 'Run')}</span>}
               </button>
               {isMultiBoard && (
                 <button
@@ -1992,6 +2000,8 @@ export const EditorToolbar = ({
             </div>
 
             {/* Stop */}
+            {(!simple || (isBoardless ? digitalRunning : anyBoardRunning)) && (
+              <>
             <button
               onClick={handleStop}
               disabled={isBoardless ? !digitalRunning : !anyBoardRunning}
@@ -2036,6 +2046,9 @@ export const EditorToolbar = ({
                 <path d="M3 3v5h5" />
               </svg>
             </button>
+
+              </>
+            )}
 
             {/* Flash to real board — one board flashes at the click, several
                 open a picker. The dialog itself (port, compile, progress)
@@ -2175,6 +2188,8 @@ export const EditorToolbar = ({
               onChange={handleFirmwareUpload}
             />
 
+            {!simple && (
+              <>
             {/* Library Manager — always visible with label */}
             <button
               onClick={() => {
@@ -2201,6 +2216,9 @@ export const EditorToolbar = ({
               <span className="tb-libraries-label">{t('editor.toolbar.libraries.label')}</span>
             </button>
 
+              </>
+            )}
+
             {/* Import / Export moved to the File menu in the header — the
                 hidden input above stays because the File-menu command
                 clicks it through the editorCommands registry. */}
@@ -2214,6 +2232,8 @@ export const EditorToolbar = ({
                 File menu (with PRO pills where they apply). */}
             <div className="tb-divider" />
 
+            {!simple && (
+              <>
             {/* Output Console toggle */}
             <button
               onClick={() => setConsoleOpen((v) => !v)}
@@ -2235,6 +2255,8 @@ export const EditorToolbar = ({
               </svg>
             </button>
             <ThemeToggle />
+              </>
+            )}
             {rightSlot}
           </div>
         </div>
